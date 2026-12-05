@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.12](https://github.com/Soli0222/diary-cli/compare/v2.0.11...v2.0.12) (2026-12-05)
+
+
+### バグ修正・依存関係の更新
+
+* **deps:** update go github.com/anthropics/anthropic-sdk-go/v2 to v2.17.0 ([#156](https://github.com/Soli0222/diary-cli/issues/156)) ([43595ae](https://github.com/Soli0222/diary-cli/commit/43595ae16c131438b70e832fec537d6464aaa75d))
+* **deps:** update go github.com/anthropics/anthropic-sdk-go/v2 to v2.18.0 ([#160](https://github.com/Soli0222/diary-cli/issues/160)) ([598cf2b](https://github.com/Soli0222/diary-cli/commit/598cf2bf6f060301b60105e4b9df823a40cd965e))
+* **deps:** update go github.com/openai/openai-go/v3 to v3.111.0 ([#157](https://github.com/Soli0222/diary-cli/issues/157)) ([b4d1b5c](https://github.com/Soli0222/diary-cli/commit/b4d1b5ca7846ab0785c4d5e32f4b126caf145b6c))
+
 ## [2.0.11](https://github.com/Soli0222/diary-cli/compare/v2.0.10...v2.0.11) (2026-11-28)
 
 
