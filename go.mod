@@ -3,7 +3,7 @@ module github.com/soli0222/diary-cli
 go 1.27.4
 
 require (
-	github.com/anthropics/anthropic-sdk-go v1.84.0
+	github.com/anthropics/anthropic-sdk-go/v2 v2.17.0
 	github.com/anthropics/anthropic-sdk-go/v2 v2.18.0
 	github.com/openai/openai-go/v3 v3.111.0
 	github.com/openai/openai-go/v4 v4.3.0
