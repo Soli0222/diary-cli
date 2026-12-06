@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.13](https://github.com/Soli0222/diary-cli/compare/v2.0.12...v2.0.13) (2026-12-06)
+
+
+### バグ修正・依存関係の更新
+
+* **deps:** update go google.golang.org/genai to v1.80.0 ([#163](https://github.com/Soli0222/diary-cli/issues/163)) ([8f20d08](https://github.com/Soli0222/diary-cli/commit/8f20d08a1431f08865daf7403264d300939eb86e))
+
 ## [2.0.12](https://github.com/Soli0222/diary-cli/compare/v2.0.11...v2.0.12) (2026-12-05)
 
 
