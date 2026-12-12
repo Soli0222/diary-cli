@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.13](https://github.com/Soli0222/diary-cli/compare/v2.0.12...v2.0.13) (2026-12-12)
+
+
+### バグ修正・依存関係の更新
+
+* **deps:** update go github.com/anthropics/anthropic-sdk-go/v2 to v2.19.0 ([#166](https://github.com/Soli0222/diary-cli/issues/166)) ([273e063](https://github.com/Soli0222/diary-cli/commit/273e0633901d873da7b85f34ed5c381d5d8ae58c))
+* **deps:** update go github.com/anthropics/anthropic-sdk-go/v2 to v2.21.0 ([#171](https://github.com/Soli0222/diary-cli/issues/171)) ([006d49a](https://github.com/Soli0222/diary-cli/commit/006d49acd227f9d1548e8923915600f69f9bcbdd))
+* **deps:** update go github.com/openai/openai-go/v4 to v4.4.0 ([#169](https://github.com/Soli0222/diary-cli/issues/169)) ([c7cbd87](https://github.com/Soli0222/diary-cli/commit/c7cbd87e386bd963d5bddf8a90d5eb1f1a0d0fc1))
+* **deps:** update go go to v1.27.5 ([#167](https://github.com/Soli0222/diary-cli/issues/167)) ([d42e5d8](https://github.com/Soli0222/diary-cli/commit/d42e5d855a0f3fd7b6665b6323ec7639ef2de390))
+* **deps:** update go google.golang.org/genai to v1.80.0 ([#163](https://github.com/Soli0222/diary-cli/issues/163)) ([8f20d08](https://github.com/Soli0222/diary-cli/commit/8f20d08a1431f08865daf7403264d300939eb86e))
+* **deps:** update go google.golang.org/genai to v1.81.0 ([#172](https://github.com/Soli0222/diary-cli/issues/172)) ([58edd9a](https://github.com/Soli0222/diary-cli/commit/58edd9a7e60a8625c821cbf3ba4fb8113a18fd47))
+
 ## [2.0.12](https://github.com/Soli0222/diary-cli/compare/v2.0.11...v2.0.12) (2026-12-05)
 
 
