@@ -9,7 +9,7 @@ require (
 	github.com/openai/openai-go/v4 v4.4.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
-	google.golang.org/genai v1.80.0
+	google.golang.org/genai v1.81.0
 )
 
 require (
