@@ -1,3 +1,4 @@
+// Package cli defines commands and directs results and progress to separate streams.
 package cli
 
 import (
@@ -14,9 +15,11 @@ var (
 	flagDate      string
 	flagYesterday bool
 
+	// Version is overridden by release builds through linker flags.
 	Version = "dev"
 )
 
+// NewRootCmd registers the diary commands and their shared date flags.
 func NewRootCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "diary-cli",
@@ -35,6 +38,7 @@ func NewRootCmd() *cobra.Command {
 	return cmd
 }
 
+// Execute is the process entry point and translates command errors to exit status 1.
 func Execute() {
 	if err := NewRootCmd().Execute(); err != nil {
 		fmt.Fprintln(os.Stderr, err)

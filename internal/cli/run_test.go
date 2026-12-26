@@ -165,7 +165,7 @@ func TestRunRunKeepsSummaryOnDiscordFailure(t *testing.T) {
 	loadConfig = func() (*config.Config, error) {
 		return &config.Config{}, nil
 	}
-	diaryWorkflowRunner = func(ctx context.Context, cfg *config.Config, providerName string, progress io.Writer) (*diaryRunResult, error) {
+	diaryWorkflowRunner = func(_ context.Context, _ *config.Config, _ string, progress io.Writer) (*diaryRunResult, error) {
 		if err := writeLine(progress, "progress"); err != nil {
 			return nil, err
 		}
@@ -176,7 +176,7 @@ func TestRunRunKeepsSummaryOnDiscordFailure(t *testing.T) {
 			Notes:      []models.Note{{ID: "1"}},
 		}, nil
 	}
-	discordPoster = func(cfg *config.Config, result *diaryRunResult) error {
+	discordPoster = func(*config.Config, *diaryRunResult) error {
 		return errors.New("boom")
 	}
 	flagOutput = outputSummary
@@ -220,7 +220,7 @@ func TestRunSummaryKeepsOutputOnDiscordFailure(t *testing.T) {
 	loadConfig = func() (*config.Config, error) {
 		return &config.Config{}, nil
 	}
-	diaryWorkflowRunner = func(ctx context.Context, cfg *config.Config, providerName string, progress io.Writer) (*diaryRunResult, error) {
+	diaryWorkflowRunner = func(_ context.Context, _ *config.Config, _ string, progress io.Writer) (*diaryRunResult, error) {
 		if err := writeLine(progress, "summary progress"); err != nil {
 			return nil, err
 		}
@@ -231,7 +231,7 @@ func TestRunSummaryKeepsOutputOnDiscordFailure(t *testing.T) {
 			Notes:      []models.Note{{ID: "1"}, {ID: "2"}},
 		}, nil
 	}
-	discordPoster = func(cfg *config.Config, result *diaryRunResult) error {
+	discordPoster = func(*config.Config, *diaryRunResult) error {
 		return errors.New("boom")
 	}
 	summaryFlagDiscord = true

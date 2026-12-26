@@ -1,3 +1,4 @@
+// Package misskey reads account details and paginated notes from a Misskey instance.
 package misskey
 
 import (

@@ -26,7 +26,7 @@ func newSummaryCmd() *cobra.Command {
 	return cmd
 }
 
-func runSummary(cmd *cobra.Command, args []string) error {
+func runSummary(cmd *cobra.Command, _ []string) error {
 	cfg, err := loadConfig()
 	if err != nil {
 		return err

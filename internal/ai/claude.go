@@ -11,11 +11,13 @@ import (
 
 const claudeDefaultModel = "claude-sonnet-4-6"
 
+// ClaudeProvider adapts the Anthropic Messages API to the shared diary prompts.
 type ClaudeProvider struct {
 	client anthropic.Client
 	model  string
 }
 
+// NewClaudeProvider uses the built-in Claude model when model is empty.
 func NewClaudeProvider(apiKey, model string) *ClaudeProvider {
 	if model == "" {
 		model = claudeDefaultModel
@@ -26,10 +28,12 @@ func NewClaudeProvider(apiKey, model string) *ClaudeProvider {
 	}
 }
 
+// Name returns the provider identifier used by configuration and errors.
 func (p *ClaudeProvider) Name() string {
 	return "claude"
 }
 
+// Summarize passes the supplied instructions separately from the note text.
 func (p *ClaudeProvider) Summarize(ctx context.Context, notes string, systemPrompt string) (string, error) {
 	return p.Chat(ctx, []Message{
 		{Role: "system", Content: systemPrompt},
@@ -37,6 +41,7 @@ func (p *ClaudeProvider) Summarize(ctx context.Context, notes string, systemProm
 	})
 }
 
+// GenerateTitle applies the shared title instructions to an existing summary.
 func (p *ClaudeProvider) GenerateTitle(ctx context.Context, summary string) (string, error) {
 	return p.Chat(ctx, []Message{
 		{Role: "system", Content: titleSystemPrompt},
@@ -44,6 +49,7 @@ func (p *ClaudeProvider) GenerateTitle(ctx context.Context, summary string) (str
 	})
 }
 
+// Chat returns the joined text blocks from Claude, ignoring non-text blocks.
 func (p *ClaudeProvider) Chat(ctx context.Context, messages []Message) (string, error) {
 	systemBlocks, chatMessages := anthropicMessages(messages)
 

@@ -1,3 +1,4 @@
+// Package config resolves diary settings from YAML, environment variables, and defaults.
 package config
 
 import (
@@ -11,6 +12,7 @@ import (
 	"github.com/spf13/viper"
 )
 
+// Config is the resolved set of settings shared by the diary commands.
 type Config struct {
 	Misskey MisskeyConfig `mapstructure:"misskey"`
 	AI      AIConfig      `mapstructure:"ai"`
@@ -19,11 +21,13 @@ type Config struct {
 	Discord DiscordConfig `mapstructure:"discord"`
 }
 
+// MisskeyConfig selects the source instance and the account used to fetch notes.
 type MisskeyConfig struct {
 	InstanceURL string `mapstructure:"instance_url"`
 	Token       string `mapstructure:"token"`
 }
 
+// AIConfig selects a default provider and keeps each provider's settings separate.
 type AIConfig struct {
 	DefaultProvider string           `mapstructure:"default_provider"`
 	Claude          AIProviderConfig `mapstructure:"claude"`
@@ -31,11 +35,13 @@ type AIConfig struct {
 	Gemini          AIProviderConfig `mapstructure:"gemini"`
 }
 
+// AIProviderConfig holds a provider's credential and optional model selection.
 type AIProviderConfig struct {
 	APIKey string `mapstructure:"api_key"`
 	Model  string `mapstructure:"model"`
 }
 
+// DiaryConfig controls draft output and the timezone used for diary dates.
 type DiaryConfig struct {
 	OutputDir string `mapstructure:"output_dir"`
 	Author    string `mapstructure:"author"`
@@ -43,14 +49,17 @@ type DiaryConfig struct {
 	Timezone  string `mapstructure:"timezone"`
 }
 
+// SummalyConfig holds the endpoint for optional link enrichment.
 type SummalyConfig struct {
 	Endpoint string `mapstructure:"endpoint"`
 }
 
+// DiscordConfig holds the optional webhook destination for summaries.
 type DiscordConfig struct {
 	WebhookURL string `mapstructure:"webhook_url"`
 }
 
+// DefaultConfigDir locates diary-cli's configuration under the user's home directory.
 func DefaultConfigDir() (string, error) {
 	home, err := os.UserHomeDir()
 	if err != nil {
@@ -59,6 +68,7 @@ func DefaultConfigDir() (string, error) {
 	return filepath.Join(home, ".config", "diary-cli"), nil
 }
 
+// DefaultConfigPath locates the YAML file used by both init and normal commands.
 func DefaultConfigPath() (string, error) {
 	dir, err := DefaultConfigDir()
 	if err != nil {
@@ -67,6 +77,7 @@ func DefaultConfigPath() (string, error) {
 	return filepath.Join(dir, "config.yaml"), nil
 }
 
+// Load resolves settings and accepts a missing YAML file but not an unreadable or invalid one.
 func Load() (*Config, error) {
 	cfgPath, err := DefaultConfigPath()
 	if err != nil {
@@ -123,6 +134,7 @@ func bindEnv(v *viper.Viper) {
 	_ = v.BindEnv("discord.webhook_url", "DISCORD_WEBHOOK_URL")
 }
 
+// EnvOrDefault treats an unset or whitespace-only variable as absent.
 func EnvOrDefault(key, fallback string) string {
 	if v := strings.TrimSpace(os.Getenv(key)); v != "" {
 		return v
@@ -130,6 +142,7 @@ func EnvOrDefault(key, fallback string) string {
 	return fallback
 }
 
+// DiaryLocation defaults to Asia/Tokyo and rejects a nonempty invalid timezone name.
 func (c *Config) DiaryLocation() (*time.Location, error) {
 	name := strings.TrimSpace(c.Diary.Timezone)
 	if name == "" {

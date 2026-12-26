@@ -1,3 +1,4 @@
+// Package preprocess prepares Misskey notes for inclusion in diary prompts.
 package preprocess
 
 import (

@@ -11,11 +11,13 @@ import (
 
 const openAIDefaultModel = "gpt-5.4-mini"
 
+// OpenAIProvider adapts the OpenAI Chat Completions API to the shared diary prompts.
 type OpenAIProvider struct {
 	client openai.Client
 	model  string
 }
 
+// NewOpenAIProvider uses the built-in OpenAI model when model is empty.
 func NewOpenAIProvider(apiKey, model string) *OpenAIProvider {
 	if model == "" {
 		model = openAIDefaultModel
@@ -26,10 +28,12 @@ func NewOpenAIProvider(apiKey, model string) *OpenAIProvider {
 	}
 }
 
+// Name returns the provider identifier used by configuration and errors.
 func (p *OpenAIProvider) Name() string {
 	return "openai"
 }
 
+// Summarize passes the supplied instructions separately from the note text.
 func (p *OpenAIProvider) Summarize(ctx context.Context, notes string, systemPrompt string) (string, error) {
 	return p.Chat(ctx, []Message{
 		{Role: "system", Content: systemPrompt},
@@ -37,6 +41,7 @@ func (p *OpenAIProvider) Summarize(ctx context.Context, notes string, systemProm
 	})
 }
 
+// GenerateTitle applies the shared title instructions to an existing summary.
 func (p *OpenAIProvider) GenerateTitle(ctx context.Context, summary string) (string, error) {
 	return p.Chat(ctx, []Message{
 		{Role: "system", Content: titleSystemPrompt},
@@ -44,6 +49,7 @@ func (p *OpenAIProvider) GenerateTitle(ctx context.Context, summary string) (str
 	})
 }
 
+// Chat uses only the first completion choice and requires it to contain text.
 func (p *OpenAIProvider) Chat(ctx context.Context, messages []Message) (string, error) {
 	response, err := p.client.Chat.Completions.New(ctx, openai.ChatCompletionNewParams{
 		Model:    openai.ChatModel(p.model),

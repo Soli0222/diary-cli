@@ -1,3 +1,4 @@
+// Command diary-cli generates diary drafts from Misskey notes.
 package main
 
 import (

@@ -1,25 +1,26 @@
+// Package models holds the Misskey response types used by the diary workflow.
 package models
 
 import "time"
 
 // Note represents a Misskey note
 type Note struct {
-	ID         string     `json:"id"`
-	CreatedAt  time.Time  `json:"createdAt"`
-	Text       *string    `json:"text"`
-	CW         *string    `json:"cw"`
-	UserID     string     `json:"userId"`
-	User       *UserLite  `json:"user,omitempty"`
-	ReplyID    *string    `json:"replyId"`
-	RenoteID   *string    `json:"renoteId"`
-	Renote     *Note      `json:"renote,omitempty"`
-	Reply      *Note      `json:"reply,omitempty"`
-	Visibility string     `json:"visibility"`
-	LocalOnly  bool       `json:"localOnly"`
-	IsHidden   bool       `json:"isHidden"`
-	Tags       []string   `json:"tags"`
-	FileIDs    []string   `json:"fileIds"`
-	ChannelID  *string    `json:"channelId"`
+	ID         string    `json:"id"`
+	CreatedAt  time.Time `json:"createdAt"`
+	Text       *string   `json:"text"`
+	CW         *string   `json:"cw"`
+	UserID     string    `json:"userId"`
+	User       *UserLite `json:"user,omitempty"`
+	ReplyID    *string   `json:"replyId"`
+	RenoteID   *string   `json:"renoteId"`
+	Renote     *Note     `json:"renote,omitempty"`
+	Reply      *Note     `json:"reply,omitempty"`
+	Visibility string    `json:"visibility"`
+	LocalOnly  bool      `json:"localOnly"`
+	IsHidden   bool      `json:"isHidden"`
+	Tags       []string  `json:"tags"`
+	FileIDs    []string  `json:"fileIds"`
+	ChannelID  *string   `json:"channelId"`
 }
 
 // UserLite represents a minimal Misskey user
