@@ -10,11 +10,13 @@ import (
 
 const geminiDefaultModel = "gemini-3.1-flash-preview"
 
+// GeminiProvider adapts Gemini's GenerateContent API to the shared diary prompts.
 type GeminiProvider struct {
 	client *genai.Client
 	model  string
 }
 
+// NewGeminiProvider configures the Gemini API backend, using the built-in model if none is named.
 func NewGeminiProvider(ctx context.Context, apiKey, model string) (*GeminiProvider, error) {
 	if model == "" {
 		model = geminiDefaultModel
@@ -32,10 +34,12 @@ func NewGeminiProvider(ctx context.Context, apiKey, model string) (*GeminiProvid
 	}, nil
 }
 
+// Name returns the provider identifier used by configuration and errors.
 func (p *GeminiProvider) Name() string {
 	return "gemini"
 }
 
+// Summarize passes the supplied instructions separately from the note text.
 func (p *GeminiProvider) Summarize(ctx context.Context, notes string, systemPrompt string) (string, error) {
 	return p.Chat(ctx, []Message{
 		{Role: "system", Content: systemPrompt},
@@ -43,6 +47,7 @@ func (p *GeminiProvider) Summarize(ctx context.Context, notes string, systemProm
 	})
 }
 
+// GenerateTitle applies the shared title instructions to an existing summary.
 func (p *GeminiProvider) GenerateTitle(ctx context.Context, summary string) (string, error) {
 	return p.Chat(ctx, []Message{
 		{Role: "system", Content: titleSystemPrompt},
@@ -81,6 +86,7 @@ func geminiRequest(messages []Message) ([]*genai.Content, *genai.GenerateContent
 	return contents, config
 }
 
+// Chat converts system roles to Gemini's system instruction and rejects empty text responses.
 func (p *GeminiProvider) Chat(ctx context.Context, messages []Message) (string, error) {
 	contents, config := geminiRequest(messages)
 

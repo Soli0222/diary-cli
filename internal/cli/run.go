@@ -62,7 +62,7 @@ func newRunCmd() *cobra.Command {
 	return cmd
 }
 
-func runRun(cmd *cobra.Command, args []string) error {
+func runRun(cmd *cobra.Command, _ []string) error {
 	cfg, err := loadConfig()
 	if err != nil {
 		return err
@@ -228,7 +228,7 @@ func resolveProviderName(cfg *config.Config, flagValue string) string {
 	return strings.ToLower(strings.TrimSpace(cfg.AI.DefaultProvider))
 }
 
-func buildProviderFromConfig(ctx context.Context, name string, cfg *config.Config) (ai.AIProvider, error) {
+func buildProviderFromConfig(ctx context.Context, name string, cfg *config.Config) (ai.Provider, error) {
 	switch strings.ToLower(strings.TrimSpace(name)) {
 	case "claude":
 		if strings.TrimSpace(cfg.AI.Claude.APIKey) == "" {

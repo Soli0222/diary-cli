@@ -1,3 +1,4 @@
+// Package generator renders diary data through the CLI's supported output formats.
 package generator
 
 import (
@@ -8,6 +9,7 @@ import (
 	"github.com/soli0222/diary-cli/internal/models"
 )
 
+// JSONOutput is the machine-readable diary result, including the note window and source notes.
 type JSONOutput struct {
 	Date      string           `json:"date"`
 	StartTime string           `json:"start_time"`
@@ -18,12 +20,14 @@ type JSONOutput struct {
 	Notes     []JSONOutputNote `json:"notes"`
 }
 
+// JSONOutputNote is the flat source note record exposed in JSON output.
 type JSONOutputNote struct {
 	ID        string `json:"id"`
 	CreatedAt string `json:"created_at"`
 	Text      string `json:"text"`
 }
 
+// BuildMarkdown renders a draft with front matter for the diary site.
 func BuildMarkdown(date time.Time, author, title, summary string) string {
 	dateStr := date.Format("2006-01-02")
 	timeStr := date.Format("2006-01-02T15:04")
@@ -44,6 +48,7 @@ func BuildMarkdown(date time.Time, author, title, summary string) string {
 	return sb.String()
 }
 
+// BuildSummaryText renders the standalone summary without diary site front matter.
 func BuildSummaryText(date time.Time, noteCount int, title, summary string) string {
 	return fmt.Sprintf(
 		"%s のサマリー\nノート数: %d\nタイトル: %s\n\n%s",
@@ -54,6 +59,7 @@ func BuildSummaryText(date time.Time, noteCount int, title, summary string) stri
 	)
 }
 
+// BuildJSONOutput keeps the input note order and renders timestamps in RFC 3339.
 func BuildJSONOutput(targetDate, startTime, endTime time.Time, title, summary string, notes []models.Note) JSONOutput {
 	items := make([]JSONOutputNote, 0, len(notes))
 	for _, note := range notes {

@@ -17,7 +17,7 @@ func newPushCmd() *cobra.Command {
 	}
 }
 
-func runPush(cmd *cobra.Command, args []string) error {
+func runPush(*cobra.Command, []string) error {
 	cfg, err := loadConfig()
 	if err != nil {
 		return err

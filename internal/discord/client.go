@@ -1,3 +1,4 @@
+// Package discord sends opt-in diary summaries to a Discord webhook.
 package discord
 
 import (
@@ -9,6 +10,7 @@ import (
 	"time"
 )
 
+// Client sends embeds to a single configured webhook.
 type Client struct {
 	webhookURL string
 	httpClient *http.Client
@@ -35,6 +37,7 @@ type discordField struct {
 	Inline bool   `json:"inline,omitempty"`
 }
 
+// NewClient gives webhook requests a 30-second timeout.
 func NewClient(webhookURL string) *Client {
 	return &Client{
 		webhookURL: webhookURL,
@@ -42,6 +45,7 @@ func NewClient(webhookURL string) *Client {
 	}
 }
 
+// PostSummary truncates the summary to the embed description limit before sending it.
 func (c *Client) PostSummary(date string, noteCount int, title, summary string) error {
 	payload := webhookMessage{
 		Username: "diary-cli",
@@ -59,15 +63,15 @@ func (c *Client) PostSummary(date string, noteCount int, title, summary string) 
 	return c.send(payload)
 }
 
-func truncate(s string, max int) string {
+func truncate(s string, limit int) string {
 	runes := []rune(s)
-	if len(runes) <= max {
+	if len(runes) <= limit {
 		return s
 	}
-	if max <= 3 {
-		return string(runes[:max])
+	if limit <= 3 {
+		return string(runes[:limit])
 	}
-	return string(runes[:max-3]) + "..."
+	return string(runes[:limit-3]) + "..."
 }
 
 func (c *Client) send(message webhookMessage) error {

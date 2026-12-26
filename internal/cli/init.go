@@ -20,7 +20,7 @@ func newInitCmd() *cobra.Command {
 	}
 }
 
-func runInit(cmd *cobra.Command, args []string) error {
+func runInit(*cobra.Command, []string) error {
 	configDir, err := config.DefaultConfigDir()
 	if err != nil {
 		return err

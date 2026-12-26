@@ -35,7 +35,7 @@ func TestClientGetMe(t *testing.T) {
 
 func TestClientGetUserNotesAPIError(t *testing.T) {
 	client := NewClient("https://misskey.example", "secret")
-	client.HTTPClient = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+	client.HTTPClient = &http.Client{Transport: roundTripFunc(func(*http.Request) (*http.Response, error) {
 		return jsonResponse(http.StatusBadRequest, "bad request\n"), nil
 	})}
 	_, err := client.GetUserNotes(GetUserNotesRequest{UserID: "user-1"})
@@ -91,23 +91,28 @@ func TestClientGetNotesForTimeRangePaginates(t *testing.T) {
 	if len(requests) != 2 {
 		t.Fatalf("len(requests) = %d, want 2", len(requests))
 	}
-	if requests[0].UserID != "user-1" {
-		t.Fatalf("UserID = %q", requests[0].UserID)
-	}
-	if !requests[0].WithReplies || !requests[0].WithRenotes || !requests[0].WithChannelNotes {
-		t.Fatalf("request flags = %#v", requests[0])
-	}
-	if requests[0].Limit != 100 {
-		t.Fatalf("Limit = %d", requests[0].Limit)
-	}
-	if requests[0].SinceDate == nil || *requests[0].SinceDate != start.UnixMilli() {
-		t.Fatalf("SinceDate = %v, want %d", requests[0].SinceDate, start.UnixMilli())
-	}
-	if requests[0].UntilDate == nil || *requests[0].UntilDate != end.UnixMilli() {
-		t.Fatalf("UntilDate = %v, want %d", requests[0].UntilDate, end.UnixMilli())
-	}
+	assertInitialNotesRequest(t, requests[0], start, end)
 	if requests[1].SinceID != "note-099" {
 		t.Fatalf("second SinceID = %q, want note-099", requests[1].SinceID)
+	}
+}
+
+func assertInitialNotesRequest(t *testing.T, req GetUserNotesRequest, start, end time.Time) {
+	t.Helper()
+	if req.UserID != "user-1" {
+		t.Fatalf("UserID = %q", req.UserID)
+	}
+	if !req.WithReplies || !req.WithRenotes || !req.WithChannelNotes {
+		t.Fatalf("request flags = %#v", req)
+	}
+	if req.Limit != 100 {
+		t.Fatalf("Limit = %d", req.Limit)
+	}
+	if req.SinceDate == nil || *req.SinceDate != start.UnixMilli() {
+		t.Fatalf("SinceDate = %v, want %d", req.SinceDate, start.UnixMilli())
+	}
+	if req.UntilDate == nil || *req.UntilDate != end.UnixMilli() {
+		t.Fatalf("UntilDate = %v, want %d", req.UntilDate, end.UnixMilli())
 	}
 }
 

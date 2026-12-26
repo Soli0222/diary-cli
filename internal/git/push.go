@@ -1,3 +1,4 @@
+// Package git publishes individual diary files through the configured Git remote.
 package git
 
 import (
