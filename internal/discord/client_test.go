@@ -3,7 +3,9 @@ package discord
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"io"
+	"net"
 	"net/http"
 	"strings"
 	"testing"
@@ -72,6 +74,59 @@ func TestPostSummaryBuildsWebhookPayload(t *testing.T) {
 	}
 	if embed.Fields[1] != (discordField{Name: "ノート数", Value: "42", Inline: true}) {
 		t.Fatalf("Fields[1] = %#v", embed.Fields[1])
+	}
+}
+
+func TestPostSummaryDoesNotExposeWebhookToken(t *testing.T) {
+	const token = "test-webhook-token"
+	for _, tt := range []struct {
+		name      string
+		url       string
+		transport roundTripFunc
+		want      string
+	}{
+		{
+			name: "invalid URL",
+			url:  "https://discord.example/api/webhooks/" + token + "/%",
+			want: "invalid Discord webhook URL",
+		},
+		{
+			name: "network failure",
+			transport: func(*http.Request) (*http.Response, error) {
+				return nil, errors.New("network unavailable")
+			},
+			want: "Discord webhook request failed",
+		},
+		{
+			name: "timeout",
+			transport: func(*http.Request) (*http.Response, error) {
+				return nil, &net.DNSError{IsTimeout: true}
+			},
+			want: "Discord webhook request timed out",
+		},
+		{
+			name: "upstream error",
+			transport: func(*http.Request) (*http.Response, error) {
+				return &http.Response{
+					StatusCode: http.StatusBadGateway,
+					Body:       io.NopCloser(strings.NewReader(token)),
+				}, nil
+			},
+			want: "discord API error: HTTP 502",
+		},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			webhookURL := tt.url
+			if webhookURL == "" {
+				webhookURL = "https://discord.example/api/webhooks/1/" + token
+			}
+			client := NewClient(webhookURL)
+			client.httpClient.Transport = tt.transport
+			err := client.PostSummary("2026-02-23", 1, "title", "summary")
+			if err == nil || err.Error() != tt.want {
+				t.Fatalf("PostSummary() error = %v, want %q", err, tt.want)
+			}
+		})
 	}
 }
 
