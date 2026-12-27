@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.15](https://github.com/Soli0222/diary-cli/compare/v2.0.14...v2.0.15) (2026-12-27)
+
+
+### バグ修正・依存関係の更新
+
+* **docker:** build with Go 1.27.5 and track the golang image without the alpine minor ([#196](https://github.com/Soli0222/diary-cli/issues/196)) ([ab8e33a](https://github.com/Soli0222/diary-cli/commit/ab8e33a23d498559cd36f97d50d1a8cb6a00839c))
+
 ## [2.0.14](https://github.com/Soli0222/diary-cli/compare/v2.0.13...v2.0.14) (2026-12-26)
 
 
