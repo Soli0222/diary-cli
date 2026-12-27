@@ -10,10 +10,22 @@ spec:
     spec:
       template:
         spec:
+          automountServiceAccountToken: false
           restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            seccompProfile:
+              type: RuntimeDefault
           containers:
             - name: diary-cli
-              image: ghcr.io/soli0222/diary-cli:latest
+              image: ghcr.io/soli0222/diary-cli:2.0.15
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: ["ALL"]
+                readOnlyRootFilesystem: true
               args:
                 - "run"
                 - "--yesterday"

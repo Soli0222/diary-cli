@@ -4,8 +4,9 @@ package discord
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
-	"io"
+	"net"
 	"net/http"
 	"time"
 )
@@ -82,19 +83,22 @@ func (c *Client) send(message webhookMessage) error {
 
 	req, err := http.NewRequest(http.MethodPost, c.webhookURL, bytes.NewReader(body))
 	if err != nil {
-		return fmt.Errorf("failed to create request: %w", err)
+		return errors.New("invalid Discord webhook URL")
 	}
 	req.Header.Set("Content-Type", "application/json")
 
 	resp, err := c.httpClient.Do(req)
 	if err != nil {
-		return fmt.Errorf("failed to send request: %w", err)
+		// Transport errors can include the webhook token in the request URL.
+		if netErr, ok := errors.AsType[net.Error](err); ok && netErr.Timeout() {
+			return errors.New("Discord webhook request timed out")
+		}
+		return errors.New("Discord webhook request failed")
 	}
 	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		responseBody, _ := io.ReadAll(resp.Body)
-		return fmt.Errorf("discord API error: %d - %s", resp.StatusCode, string(responseBody))
+		return fmt.Errorf("discord API error: HTTP %d", resp.StatusCode)
 	}
 	return nil
 }
