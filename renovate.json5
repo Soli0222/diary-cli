@@ -3,17 +3,9 @@
   extends: [
     'github>Soli0222/repo-baseline',
   ],
-  pinDigests: false,
-  timezone: 'Asia/Tokyo',
-  assignees: [
-    'Soli0222',
-  ],
   prConcurrentLimit: 10,
   prHourlyLimit: 20,
   rangeStrategy: 'bump',
-  automerge: true,
-  automergeType: 'pr',
-  platformAutomerge: true,
   packageRules: [
     {
       groupName: 'AI SDKs',
@@ -26,14 +18,12 @@
     },
     {
       groupName: 'golang.org/x',
-      automerge: true,
       matchPackageNames: [
         '/^golang\\.org/x//',
       ],
     },
     {
       groupName: 'Google Cloud and gRPC',
-      automerge: true,
       matchPackageNames: [
         '/^cloud\\.google\\.com/go/',
         '/^google\\.golang\\.org/grpc/',
@@ -54,14 +44,12 @@
         'go.yaml.in/yaml',
         '/^github\\.com/spf13//',
       ],
-      automerge: true,
     },
     {
       groupName: 'Go toolchain',
       matchDatasources: [
         'docker',
       ],
-      automerge: true,
     },
     {
       groupName: 'Go toolchain',
@@ -71,7 +59,6 @@
       matchDepTypes: [
         'golang',
       ],
-      automerge: true,
       semanticCommitType: 'fix',
     },
     {
@@ -80,14 +67,6 @@
       ],
       commitMessageTopic: 'Go {{depName}}',
       semanticCommitType: 'fix',
-      automerge: true,
-    },
-    {
-      groupName: 'GitHub Actions',
-      matchManagers: [
-        'github-actions',
-      ],
-      automerge: true,
     },
   ],
 }
