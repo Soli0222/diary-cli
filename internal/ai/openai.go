@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	openai "github.com/openai/openai-go/v3"
-	openaioption "github.com/openai/openai-go/v3/option"
+	openai "github.com/openai/openai-go/v4"
+	openaioption "github.com/openai/openai-go/v4/option"
 )
 
 const openAIDefaultModel = "gpt-5.4-mini"
