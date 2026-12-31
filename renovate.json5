@@ -3,9 +3,6 @@
   extends: [
     'github>Soli0222/repo-baseline',
   ],
-  prConcurrentLimit: 10,
-  prHourlyLimit: 20,
-  rangeStrategy: 'bump',
   packageRules: [
     {
       groupName: 'AI SDKs',
@@ -19,18 +16,18 @@
     {
       groupName: 'golang.org/x',
       matchPackageNames: [
-        '/^golang\\.org/x//',
+        '/^golang\.org\/x//',
       ],
     },
     {
       groupName: 'Google Cloud and gRPC',
       matchPackageNames: [
-        '/^cloud\\.google\\.com/go/',
-        '/^google\\.golang\\.org/grpc/',
-        '/^google\\.golang\\.org/protobuf/',
-        '/^google\\.golang\\.org/genproto/',
-        '/^github\\.com/googleapis//',
-        '/^github\\.com/google//',
+        '/^cloud\.google\.com/go/',
+        '/^google\.golang\.org/grpc/',
+        '/^google\.golang\.org/protobuf/',
+        '/^google\.golang\.org/genproto/',
+        '/^github\.com/googleapis//',
+        '/^github\.com/google//',
       ],
     },
     {
@@ -42,7 +39,7 @@
         'github.com/subosito/gotenv',
         'github.com/pelletier/go-toml',
         'go.yaml.in/yaml',
-        '/^github\\.com/spf13//',
+        '/^github\.com/spf13//',
       ],
     },
     {
@@ -59,13 +56,6 @@
       matchDepTypes: [
         'golang',
       ],
-      semanticCommitType: 'fix',
-    },
-    {
-      matchManagers: [
-        'gomod',
-      ],
-      commitMessageTopic: 'Go {{depName}}',
       semanticCommitType: 'fix',
     },
   ],
