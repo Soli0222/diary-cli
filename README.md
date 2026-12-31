@@ -195,6 +195,8 @@ discord:
 
 `--provider` フラグまたは `ai.default_provider` で切り替えられます。モデルは設定ファイルで変更可能です。
 
+`OPENAI_BASE_URL` で OpenAI API の接続先を上書きする場合は、認証付きリクエストに HTTPS が必要です。
+
 ## 出力形式
 
 ### Markdown（デフォルト）
