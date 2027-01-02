@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.16](https://github.com/Soli0222/diary-cli/compare/v2.0.15...v2.0.16) (2027-01-02)
+
+
+### バグ修正・依存関係の更新
+
+* **deps:** update go github.com/anthropics/anthropic-sdk-go to v2 ([#105](https://github.com/Soli0222/diary-cli/issues/105)) ([e5eaf33](https://github.com/Soli0222/diary-cli/commit/e5eaf336822150678938f64139d8fcda8686f4cf))
+* **deps:** update go github.com/openai/openai-go/v3 to v4 ([#162](https://github.com/Soli0222/diary-cli/issues/162)) ([b419ee1](https://github.com/Soli0222/diary-cli/commit/b419ee1f1db9ac4d1f80eaf868bed445de1e342c))
+* redact Discord webhook errors and harden CronJob ([#198](https://github.com/Soli0222/diary-cli/issues/198)) ([01dd640](https://github.com/Soli0222/diary-cli/commit/01dd6408e3ce120b534e5ad13099fd96a278b1f1))
+
 ## [2.0.15](https://github.com/Soli0222/diary-cli/compare/v2.0.14...v2.0.15) (2026-12-27)
 
 
